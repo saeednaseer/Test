@@ -412,7 +412,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const hoverCapable = window.matchMedia('(hover: hover)').matches;
-
+/* فيديو خلفية الهيرو */
+const heroVideo = document.getElementById('heroVideo');
+const heroVideoSource = document.getElementById('heroVideoSource');
+if (heroVideo && heroVideoSource && c.heroVideoSrc) {
+  heroVideoSource.src = c.heroVideoSrc;
+  heroVideo.load();
+  heroVideo.addEventListener('canplay', () => {
+    heroVideo.classList.add('is-loaded');
+  }, { once: true });
+  if (prefersReducedMotion || !window.matchMedia('(min-width: 768px)').matches) {
+    heroVideo.pause();
+    heroVideo.removeAttribute('autoplay');
+  }
+  heroVideo.addEventListener('error', () => {
+    heroVideo.style.display = 'none';
+  });
+}
+   
   /* ---------- توهّج يتبع الفأرة داخل الهيرو ---------- */
   const heroGlow = document.getElementById('heroGlow');
   const heroSection = document.querySelector('.hero');
