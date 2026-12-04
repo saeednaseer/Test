@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://saeednaseer.github.io/Test/sitemap.xml
+Sitemap: https://saeednaseer.github.io/sitemap.xml
