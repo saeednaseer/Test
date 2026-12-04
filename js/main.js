@@ -461,6 +461,37 @@ if (heroVideo && heroVideoSource && c.heroVideoSrc && heroVideoAllowed) {
     });
   }
 
+  /* ---------- مؤشر "تشغيل" مخصّص فوق كروت الأعمال (للأجهزة اللي فيها فأرة فقط) ---------- */
+  if (!prefersReducedMotion && hoverCapable) {
+    const cursor = document.createElement('div');
+    cursor.className = 'play-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    cursor.innerHTML = `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 4v16l-16-8z"/></svg><span>${lang === 'ar' ? 'تشغيل' : 'Play'}</span>`;
+    document.body.appendChild(cursor);
+    document.documentElement.classList.add('has-play-cursor');
+
+    let tx = -200, ty = -200, x = tx, y = ty, raf = null;
+    const follow = () => {
+      // حركة ناعمة: المؤشر يلحق الفأرة بتأخير بسيط بدل ما يلتصق فيها
+      x += (tx - x) * 0.22; y += (ty - y) * 0.22;
+      cursor.style.setProperty('--cx', `${x}px`);
+      cursor.style.setProperty('--cy', `${y}px`);
+      raf = (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) ? requestAnimationFrame(follow) : null;
+    };
+    document.addEventListener('mousemove', (e) => {
+      tx = e.clientX; ty = e.clientY;
+      const overCard = e.target.closest && e.target.closest('.work-card');
+      if (overCard && !cursor.classList.contains('is-active')) { x = tx; y = ty; }
+      cursor.classList.toggle('is-active', !!overCard);
+      if (!raf) raf = requestAnimationFrame(follow);
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => cursor.classList.remove('is-active'));
+    document.addEventListener('mousedown', (e) => { if (e.target.closest('.work-card')) cursor.classList.add('is-pressed'); });
+    document.addEventListener('mouseup', () => cursor.classList.remove('is-pressed'));
+    // يختفي المؤشر لما تنفتح نافذة الفيديو
+    document.addEventListener('click', (e) => { if (e.target.closest('.work-card')) cursor.classList.remove('is-active'); });
+  }
+
   /* ---------- شريط التقدّم أثناء التمرير (تُستخدم نفس مساحة شريط التايم كود العلوي) ---------- */
   const timecodeTrack = document.querySelector('.timecode-strip__track');
   if (timecodeTrack) {
