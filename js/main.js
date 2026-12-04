@@ -98,7 +98,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (c[key] !== undefined) el.setAttribute(attr, t(c[key]));
   });
 
-  document.title = t(c.pageTitle);
+  // عنوان الصفحة: الرئيسية تأخذ pageTitle، وصفحة الأعمال تأخذ عنوان القسم المختار (انظر الأسفل)
+  if (document.querySelector('title[data-content="pageTitle"]')) document.title = t(c.pageTitle);
 
   /* ---------- أنيميشن كتابة العناوين الوظيفية ---------- */
   const roleEl = document.getElementById('roleTyper');
@@ -197,8 +198,8 @@ document.addEventListener('DOMContentLoaded', () => {
           </span>
         </span>
         <span class="work-card__body">
-          <h3>${title}</h3>
-          <p>${t(w.desc)}</p>
+          <span class="work-card__title">${title}</span>
+          <span class="work-card__desc">${t(w.desc)}</span>
         </span>
       </button>
     `;
@@ -236,6 +237,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (titleEl) titleEl.textContent = t(uiStrings.categoryAllTitle);
       if (descEl) descEl.textContent = t(uiStrings.categoryAllDesc);
     }
+    // عنوان خاص لكل قسم في تبويب المتصفح ونتائج البحث
+    document.title = `${t(c.fullName)} | ${activeService ? t(activeService.title) : t(uiStrings.categoryAllTitle)}`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && activeService) metaDesc.setAttribute('content', t(activeService.desc));
 
     const filtered = activeSlug ? c.work.filter(w => w.category === activeSlug) : c.work;
     const emptyLabel = t(uiStrings.categoryEmpty);
@@ -249,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (clientsGrid && c.clients) {
     clientsGrid.innerHTML = c.clients.map((client, i) => `
       <span class="client-chip reveal" style="animation-delay:${i * 0.06}s">
-        <img src="${client.logo}" alt="${t(client.name)}">
+        <img src="${client.logo}" alt="${t(client.name)}" loading="lazy" decoding="async" width="480" height="320">
       </span>
     `).join('');
   }
@@ -415,7 +420,9 @@ document.addEventListener('DOMContentLoaded', () => {
 /* فيديو خلفية الهيرو */
 const heroVideo = document.getElementById('heroVideo');
 const heroVideoSource = document.getElementById('heroVideoSource');
-if (heroVideo && heroVideoSource && c.heroVideoSrc) {
+// الفيديو يُحمَّل فقط على الشاشات الكبيرة (على الجوال مخفي أصلًا من CSS) — توفير لباقة الزائر
+const heroVideoAllowed = !prefersReducedMotion && window.matchMedia('(min-width: 768px)').matches;
+if (heroVideo && heroVideoSource && c.heroVideoSrc && heroVideoAllowed) {
   heroVideoSource.src = c.heroVideoSrc;
   heroVideo.load();
   heroVideo.addEventListener('canplay', () => {

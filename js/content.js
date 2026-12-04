@@ -103,7 +103,7 @@ heroVideoSrc: "videos/hero.mp4",
       { category: "real-estate", featured: false, title: { ar: "تغطية مستودعات حي الندوة", en: "Al Nadwah Warehouses | Video Coverage" }, desc: { ar: "تصوير ومونتاج احترافي لتغطية مستودعات بحي الندوة في الرياض.", en: "Professional filming and editing showcasing warehouses in Al Nadwah, Riyadh." }, gradient: "linear-gradient(135deg,#7A1F4F,#0E0E10)", videoLink: "https://youtube.com/shorts/sZcsJ4pKjRc" },
 { category: "real-estate", featured: true, title: { ar: "مونتاج عمارة سكنية للإيجار", en: "Residential Building for Lease | Video Editing" }, desc: { ar: "إنتاج فيديو إعلاني لعمارة سكنية متاحة للإيجار في الرياض.", en: "Promotional video editing for a residential building available for lease in Riyadh." }, gradient: "linear-gradient(135deg,#7A1F4F,#0E0E10)", videoLink: "https://youtube.com/shorts/gnHN9xy3mVw" },
 { category: "real-estate", featured: false, title: { ar: "مونتاج 3D لمحطة وقود", en: "3D Gas Station Visualization" }, desc: { ar: "إنتاج مونتاج ثلاثي الأبعاد لمحطة وقود في البوابة الصناعية بالرياض.", en: "3D promotional visualization for a gas station project in Riyadh Industrial Gate." }, gradient: "linear-gradient(135deg,#7A1F4F,#0E0E10)", videoLink: "https://youtube.com/shorts/OXGulA9DVA4" },
-{ category: "motion", featured: true, false: { ar: "موشن جرافيك لإعلان عقاري", en: "Real Estate Motion Graphics" }, desc: { ar: "تصميم وتحريك إعلان عقاري باستخدام تقنيات الموشن جرافيك.", en: "Motion graphics project created for a real estate promotional campaign." }, gradient: "linear-gradient(135deg,#7A1F4F,#0E0E10)", videoLink: "https://youtube.com/shorts/DGFN1zQRTMA" },
+{ category: "real-estate", featured: true, title: { ar: "موشن جرافيك لإعلان عقاري", en: "Real Estate Motion Graphics" }, desc: { ar: "تصميم وتحريك إعلان عقاري باستخدام تقنيات الموشن جرافيك.", en: "Motion graphics project created for a real estate promotional campaign." }, gradient: "linear-gradient(135deg,#7A1F4F,#0E0E10)", videoLink: "https://youtube.com/shorts/DGFN1zQRTMA" },
 { category: "real-estate", featured: false, title: { ar: "مشروع مستودعات باتك العقارية", en: "Batek Real Estate Warehouses" }, desc: { ar: "مونتاج إعلاني لمشروع مستودعات تابع لشركة باتك العقارية.", en: "Promotional video editing for the Batek Real Estate warehouse project." }, gradient: "linear-gradient(135deg,#7A1F4F,#0E0E10)", videoLink: "https://youtube.com/shorts/85VVQ_antb8" },  
 { category: "real-estate", featured: false, title: { ar: "مستودع للبيع أو للإيجار", en: "Warehouse for Sale or Lease" }, desc: { ar: "إنتاج فيديو إعلاني لتسويق مستودع للبيع أو للإيجار في البوابة الصناعية بالرياض.", en: "Promotional video for a warehouse available for sale or lease in Riyadh Industrial Gate." }, gradient: "linear-gradient(135deg,#7A1F4F,#0E0E10)", videoLink: "https://youtube.com/shorts/G5lDwcGVAT0" },
      
@@ -116,7 +116,8 @@ heroVideoSrc: "videos/hero.mp4",
   ],
 
   // -------- العملاء / Clients --------
-  // تنبيه: تأكد من رفع 35 ملف بنفس هذه الأسماء بالظبط (1.png إلى 35.png) داخل images/clients/
+  // تنبيه: يُفضّل كتابة اسم الجهة الحقيقي بدل "عميل 01" — يظهر لقارئات الشاشة ومحركات البحث
+  // الشعارات بصيغة webp وبعرض 480 بكسل كحد أقصى داخل images/clients/
   clients: [
   { name: { ar: "عميل 01", en: "Client 01" }, logo: "images/clients/1.webp" },
 { name: { ar: "عميل 02", en: "Client 02" }, logo: "images/clients/2.webp" },
@@ -174,12 +175,12 @@ heroVideoSrc: "videos/hero.mp4",
 
   // روابط السوشيال ميديا — اترك أي رابط فارغًا "" إن لم ترغب بظهور أيقونته (لا تُترجم)
   socials: {
-    linkedin: "https://linkedin.com/in/username",
+    linkedin: "",
     instagram: "https://instagram.com/s.n.b1",
     tiktok: "https://tiktok.com/@s.n.b135",
     youtube: "https://youtube.com/@SNBMontage",
     behance: "https://behance.net/snb_135",
-    facebook: "https://facebook.com/username"
+    facebook: ""
   },
 
   // -------- صفحة "تصميم جرافيك" — أسلوب تحريري مستقل / Graphic Design Page --------

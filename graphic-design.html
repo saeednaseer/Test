@@ -14,7 +14,23 @@
 <title>سعيد ناصر | تصميم جرافيك</title>
 <meta name="description" id="gdMetaDesc" content="أعمال تصميم جرافيك: هويات بصرية، مطبوعات، وحملات إعلانية.">
 
-<link rel="icon" type="image/png" href="images/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="سعيد ناصر | تصميم جرافيك">
+<meta property="og:description" content="أعمال تصميم جرافيك: هويات بصرية، مطبوعات، وحملات إعلانية.">
+<link rel="canonical" href="https://saeednaseer.github.io/Test/graphic-design.html">
+<meta property="og:url" content="https://saeednaseer.github.io/Test/graphic-design.html">
+<meta property="og:image" content="https://saeednaseer.github.io/Test/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="سعيد ناصر | تصميم جرافيك">
+<meta name="twitter:description" content="أعمال تصميم جرافيك: هويات بصرية، مطبوعات، وحملات إعلانية.">
+<meta name="twitter:image" content="https://saeednaseer.github.io/Test/images/og-image.jpg">
+<meta name="theme-color" content="#0E0E10">
+
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,7 +102,7 @@
   <div class="container footer__grid">
     <div class="footer__about">
       <img src="images/logo.png" alt="سعيد ناصر" class="logo-img" data-content-attr="fullName:alt">
-      <p data-content="footerTagline">وصف قصير عنك يظهر في الفوتر.</p>
+      <p data-content="footerTagline">مصور درون ومونتير، متخصص في الإنتاج العقاري والتصميم الجرافيكي.</p>
       <div class="socials" id="socialsRow"></div>
     </div>
     <div class="footer__col">
@@ -100,13 +116,13 @@
     <div class="footer__col">
       <h4 data-i18n="footerContact">تواصل معي</h4>
       <ul>
-        <li><a data-content="phoneDisplay" data-content-attr="whatsappLink:href" href="#">+20 000 000 0000</a></li>
-        <li><a data-content="email" data-content-attr="emailLink:href" href="#">example@email.com</a></li>
+        <li><a data-content="phoneDisplay" data-content-attr="whatsappLink:href" href="https://wa.me/966510798388" dir="ltr">+966 51 079 8388</a></li>
+        <li><a data-content="email" data-content-attr="emailLink:href" href="mailto:snb135@hotmail.com">snb135@hotmail.com</a></li>
       </ul>
     </div>
   </div>
   <div class="container footer__bottom">
-    <p>© <span id="year"></span> <span data-content="fullName">اسمك</span>. جميع الحقوق محفوظة</p>
+    <p>© <span id="year"></span> <span data-content="fullName">سعيد ناصر</span>. جميع الحقوق محفوظة</p>
   </div>
 </footer>
 
@@ -140,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             // يزيل أي url('...') لو المستخدم كتبها بنفسه بالخطأ، لتفادي url() مزدوجة تكسر الصورة
             const cleanPath = value.replace(/^url\((['"]?)(.*)\1\)$/i, '$2');
-            return `<img class="gd-project__frame" src="${cleanPath}" alt="${t(p.title)}">`;
+            return `<img class="gd-project__frame" src="${cleanPath}" alt="${t(p.title)}" loading="lazy" decoding="async">`;
           }).join('')}
         </div>
         <div class="container gd-project__body">
