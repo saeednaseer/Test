@@ -21,7 +21,7 @@
   --accent-ink: #FFFFFF;      /* نص فوق الخلفية الوردية */
   --gradient-brand: linear-gradient(90deg, var(--accent-3), var(--accent), var(--accent-2));
 
-  --font-display: 'Tajawal', sans-serif;
+  --font-display: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
@@ -73,7 +73,7 @@ body::before{
 img{ max-width:100%; display:block; }
 a{ color:inherit; text-decoration:none; }
 ul{ list-style:none; margin:0; padding:0; }
-h1,h2,h3{ font-family: var(--font-display); margin:0; }
+h1,h2,h3{ font-family: var(--font-display); margin:0; font-weight:800; letter-spacing:-.01em; line-height:1.25; }
 
 .container{
   max-width: var(--container);
@@ -418,8 +418,8 @@ h1,h2,h3{ font-family: var(--font-display); margin:0; }
 }
 .work-card:hover .work-card__play{ transform: scale(1.08); background: var(--accent); color:var(--accent-ink); }
 .work-card__body{ padding: 18px 20px; }
-.work-card__body h3{ font-size:1.05rem; margin-bottom:6px; }
-.work-card__body p{ color: var(--text-muted); font-size:.88rem; margin:0; }
+.work-card__title{ display:block; font-family: var(--font-display); font-weight:700; font-size:1.05rem; margin-bottom:6px; }
+.work-card__desc{ display:block; color: var(--text-muted); font-size:.88rem; margin:0; }
 
 /* العملاء — شبكة متجاوبة (بدون حركة تمرير) بأسلوب "حائط" متعرّج مميّز
    Grid بدل flex+عرض ثابت: يعيد التدفّق تلقائيًا لعدة أعمدة حتى على الشاشات الضيقة،
@@ -729,6 +729,7 @@ div.gd-project__frame{
   transition: opacity .8s ease;
 }
 .hero__video.is-loaded { opacity: 1; }
+.hero__video[poster] { opacity: 1; } /* صورة الغلاف تظهر فورًا إلى أن يجهز الفيديو */
 
 .hero__overlay {
   position: absolute; inset: 0; z-index: 1;
@@ -753,3 +754,43 @@ div.gd-project__frame{
   .hero__video  { display: none; }
   .hero__overlay{ display: none; }
 }
+
+/* ===== النصوص العربية الصغيرة: خط العناوين بدل الخط الثابت العرض، وبدون تباعد بين الحروف
+   (التباعد يفصل الحروف العربية عن بعضها فتظهر "أ ع م ا ل" بدل "أعمال") ===== */
+html[lang="ar"] .eyebrow,
+html[lang="ar"] .hero__role,
+html[lang="ar"] .gd-substatement,
+html[lang="ar"] .gd-project__tags{
+  font-family: var(--font-display);
+  letter-spacing: 0;
+  font-weight: 600;
+}
+html[lang="ar"] .eyebrow{ font-size:.85rem; }
+
+/* ===== مؤشر "تشغيل" المخصّص فوق كروت الأعمال ===== */
+.play-cursor{
+  position: fixed; top:0; left:0; z-index: 9999;
+  width: 92px; height: 92px; margin: -46px 0 0 -46px;
+  border-radius: 50%;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  background: var(--gradient-brand);
+  color:#fff;
+  font-family: var(--font-display); font-weight:700; font-size:.82rem;
+  box-shadow: 0 10px 30px rgba(217,27,92,.35);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(var(--cx, -200px), var(--cy, -200px), 0) scale(.3);
+  transition: opacity .25s ease, transform .25s cubic-bezier(.2,.8,.2,1);
+  will-change: transform;
+}
+.play-cursor svg{ width:12px; height:12px; }
+html[dir="ltr"] .play-cursor svg{ transform: scaleX(-1); }
+.play-cursor.is-active{
+  opacity: 1;
+  transform: translate3d(var(--cx), var(--cy), 0) scale(1);
+}
+.play-cursor.is-pressed{ transform: translate3d(var(--cx), var(--cy), 0) scale(.88); }
+/* لما يكون المؤشر المخصص شغّال: يختفي سهم الفأرة وأيقونة التشغيل الصغيرة داخل الكرت */
+.has-play-cursor .work-card{ cursor: none; }
+.has-play-cursor .work-card .work-card__play{ opacity:0; transition: opacity .2s; }
+.has-play-cursor .work-card:focus-visible .work-card__play{ opacity:1; }

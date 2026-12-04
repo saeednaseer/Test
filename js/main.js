@@ -98,7 +98,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (c[key] !== undefined) el.setAttribute(attr, t(c[key]));
   });
 
-  document.title = t(c.pageTitle);
+  // عنوان الصفحة: الرئيسية تأخذ pageTitle، وصفحة الأعمال تأخذ عنوان القسم المختار (انظر الأسفل)
+  if (document.querySelector('title[data-content="pageTitle"]')) document.title = t(c.pageTitle);
 
   /* ---------- أنيميشن كتابة العناوين الوظيفية ---------- */
   const roleEl = document.getElementById('roleTyper');
@@ -197,8 +198,8 @@ document.addEventListener('DOMContentLoaded', () => {
           </span>
         </span>
         <span class="work-card__body">
-          <h3>${title}</h3>
-          <p>${t(w.desc)}</p>
+          <span class="work-card__title">${title}</span>
+          <span class="work-card__desc">${t(w.desc)}</span>
         </span>
       </button>
     `;
@@ -236,6 +237,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (titleEl) titleEl.textContent = t(uiStrings.categoryAllTitle);
       if (descEl) descEl.textContent = t(uiStrings.categoryAllDesc);
     }
+    // عنوان خاص لكل قسم في تبويب المتصفح ونتائج البحث
+    document.title = `${t(c.fullName)} | ${activeService ? t(activeService.title) : t(uiStrings.categoryAllTitle)}`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && activeService) metaDesc.setAttribute('content', t(activeService.desc));
 
     const filtered = activeSlug ? c.work.filter(w => w.category === activeSlug) : c.work;
     const emptyLabel = t(uiStrings.categoryEmpty);
@@ -249,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (clientsGrid && c.clients) {
     clientsGrid.innerHTML = c.clients.map((client, i) => `
       <span class="client-chip reveal" style="animation-delay:${i * 0.06}s">
-        <img src="${client.logo}" alt="${t(client.name)}">
+        <img src="${client.logo}" alt="${t(client.name)}" loading="lazy" decoding="async" width="480" height="320">
       </span>
     `).join('');
   }
@@ -415,7 +420,9 @@ document.addEventListener('DOMContentLoaded', () => {
 /* فيديو خلفية الهيرو */
 const heroVideo = document.getElementById('heroVideo');
 const heroVideoSource = document.getElementById('heroVideoSource');
-if (heroVideo && heroVideoSource && c.heroVideoSrc) {
+// الفيديو يُحمَّل فقط على الشاشات الكبيرة (على الجوال مخفي أصلًا من CSS) — توفير لباقة الزائر
+const heroVideoAllowed = !prefersReducedMotion && window.matchMedia('(min-width: 768px)').matches;
+if (heroVideo && heroVideoSource && c.heroVideoSrc && heroVideoAllowed) {
   heroVideoSource.src = c.heroVideoSrc;
   heroVideo.load();
   heroVideo.addEventListener('canplay', () => {
@@ -452,6 +459,37 @@ if (heroVideo && heroVideoSource && c.heroVideoSrc) {
       });
       btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
     });
+  }
+
+  /* ---------- مؤشر "تشغيل" مخصّص فوق كروت الأعمال (للأجهزة اللي فيها فأرة فقط) ---------- */
+  if (!prefersReducedMotion && hoverCapable) {
+    const cursor = document.createElement('div');
+    cursor.className = 'play-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    cursor.innerHTML = `<svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 4v16l-16-8z"/></svg><span>${lang === 'ar' ? 'تشغيل' : 'Play'}</span>`;
+    document.body.appendChild(cursor);
+    document.documentElement.classList.add('has-play-cursor');
+
+    let tx = -200, ty = -200, x = tx, y = ty, raf = null;
+    const follow = () => {
+      // حركة ناعمة: المؤشر يلحق الفأرة بتأخير بسيط بدل ما يلتصق فيها
+      x += (tx - x) * 0.22; y += (ty - y) * 0.22;
+      cursor.style.setProperty('--cx', `${x}px`);
+      cursor.style.setProperty('--cy', `${y}px`);
+      raf = (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) ? requestAnimationFrame(follow) : null;
+    };
+    document.addEventListener('mousemove', (e) => {
+      tx = e.clientX; ty = e.clientY;
+      const overCard = e.target.closest && e.target.closest('.work-card');
+      if (overCard && !cursor.classList.contains('is-active')) { x = tx; y = ty; }
+      cursor.classList.toggle('is-active', !!overCard);
+      if (!raf) raf = requestAnimationFrame(follow);
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => cursor.classList.remove('is-active'));
+    document.addEventListener('mousedown', (e) => { if (e.target.closest('.work-card')) cursor.classList.add('is-pressed'); });
+    document.addEventListener('mouseup', () => cursor.classList.remove('is-pressed'));
+    // يختفي المؤشر لما تنفتح نافذة الفيديو
+    document.addEventListener('click', (e) => { if (e.target.closest('.work-card')) cursor.classList.remove('is-active'); });
   }
 
   /* ---------- شريط التقدّم أثناء التمرير (تُستخدم نفس مساحة شريط التايم كود العلوي) ---------- */
